@@ -1,6 +1,8 @@
 #include "BankAccount.hpp"
 #include <stdexcept>
 #include <iostream>
+#include <sstream>
+
 
 void BankAccount::deposit(double amount){
     if(amount <= 0)
@@ -17,10 +19,14 @@ void BankAccount::withdraw(double amount){
         this->_balance -= amount;    
 }
 
-void BankAccount::info() const{
-    std::cout<<"=====================\nAccount detalis: \n";
-    std::cout<<"Number: "<<this->_accountNumber<<std::endl;
-    std::cout<<"Owner: "<<this->_accountOwner<<std::endl;
-    std::cout<<"Balance: "<<this->_balance<<std::endl;
-    std::cout<<"=====================\n";
+std::string BankAccount::info() const{
+    std::ostringstream oss;
+    oss << "=====================\n";
+    oss << "Account details:\n";
+    oss << "Number: " << this->_accountNumber << '\n';
+    oss << "Owner: " << this->_accountOwner << '\n';
+    oss << "Balance: " << this->_balance << '\n';
+    oss << "=====================\n";
+
+    return oss.str();
 }
