@@ -16,13 +16,13 @@ std::string BankSystem::generateAccountNumber() const{
     
     return accountNumber;
 }
-void BankSystem::createAccount(std::string ownerName){
+std::string BankSystem::createAccount(std::string ownerName){
     if(ownerName == "")
         throw std::invalid_argument("The owner's name cannot be left blank");
     else{
         const std::string accountNumber = generateAccountNumber();
         _accounts[accountNumber] = std::make_unique<BankAccount>(accountNumber, ownerName);
-        std::cout<<"your account number: "<<accountNumber<<std::endl;
+        return accountNumber;
     }
 }
 
@@ -38,11 +38,11 @@ void BankSystem::withdrawFromAccount(std::string accountNumber, double amount){
     else 
         _accounts[accountNumber]->withdraw(amount);
 }
-void BankSystem::printAccountInfo(std::string accountNumber) {
+std::string BankSystem::getAccountInfo(std::string accountNumber) {
     if(_accounts.find(accountNumber) == _accounts.end())
         throw std::runtime_error("The account number does not exist");
     else 
-        _accounts[accountNumber]->info();
+        return _accounts[accountNumber]->info();
 }
 int BankSystem::run(){
     std::cout<<"===================== Simple Bank System =====================\n";
@@ -84,8 +84,8 @@ int BankSystem::run(){
             case OperationType::Create:
                 std::cout<<"Type your name: ";
                 std::cin>>ownerName;
-                this->createAccount(ownerName);
-                std::cout<<"The account has been created successfully\n";
+                accountNumber = this->createAccount(ownerName);
+                std::cout<<"The account has been created successfully\n your account number: "<<accountNumber<<std::endl;
                 break;
             case OperationType::Deposit:
                 std::cout<<"Type your account number: ";
@@ -116,7 +116,7 @@ int BankSystem::run(){
             case OperationType::Info:
                 std::cout<<"Type your account number: ";
                 std::cin>>accountNumber;
-                this->printAccountInfo(accountNumber);
+                std::cout<<this->getAccountInfo(accountNumber);
                 break;
             
             case OperationType::Quit:
